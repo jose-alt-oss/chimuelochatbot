@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chimuelo Jurídico 🐱⚖️</title>
+<style>
+:root{--bg:#fff7ef;--card:#ffffff;--ink:#3b2a20;--soft:#8a7261;--line:#f0dfcf;--accent:#e8892b;--on:#2a1a0d;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1410;--card:#2a2019;--ink:#f5e8dc;--soft:#b39b88;--line:#3d2f25;--accent:#ffb86b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1a1410;--card:#2a2019;--ink:#f5e8dc;--soft:#b39b88;--line:#3d2f25;--accent:#ffb86b;color-scheme:dark}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;-webkit-tap-highlight-color:transparent}
+#top{padding:12px 14px 0}
+#screen{background:#0e1117;border-radius:28px;border:5px solid var(--line);aspect-ratio:3/2;max-height:36vh;width:100%;margin:0 auto;display:block;cursor:pointer}
+#screen svg{width:100%;height:100%;display:block}
+#status{text-align:center;color:var(--soft);font-size:14px;padding:8px 0 0;min-height:22px}
+#panes{flex:1;overflow-y:auto;padding:10px 16px}
+.pane{display:none;flex-direction:column;align-items:center;gap:12px}
+.pane.on{display:flex}
+#cap{max-width:420px;text-align:left;font-size:15px;min-height:22px;white-space:pre-wrap}
+#chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:420px}
+.chip{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:16px;padding:6px 11px;font-size:13px}
+#aviso{max-width:420px;text-align:center;color:var(--soft);font-size:12px}
+button{font:inherit;border:0;cursor:pointer}
+#mic{width:84px;height:84px;border-radius:50%;font-size:34px;background:var(--accent);color:var(--on);box-shadow:0 6px 18px rgba(232,137,43,.35)}
+#mic.rec{background:#e5484d;color:#fff}
+#mic:disabled{opacity:.5}
+.link{background:none;color:var(--soft);font-size:14px;text-decoration:underline}
+.row{display:flex;gap:8px;width:100%;max-width:380px}
+input[type=text]{flex:1;min-width:0;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:10px 16px;outline:none}
+.btn{background:var(--accent);color:var(--on);font-weight:700;border-radius:22px;padding:10px 18px}
+.list{width:100%;max-width:380px;display:flex;flex-direction:column;gap:8px}
+.item{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;text-align:left}
+.item.done span{text-decoration:line-through;color:var(--soft)}
+.item span{flex:1}
+.item button{background:none;color:var(--soft);font-size:18px}
+.item input{width:22px;height:22px;accent-color:var(--accent)}
+h3{margin:4px 0;font-size:17px}
+.glass{font-size:30px;letter-spacing:2px}
+.empty{color:var(--soft);font-size:14px}
+nav{display:flex;border-top:1px solid var(--line);background:var(--card)}
+nav button{flex:1;padding:12px 4px;background:none;color:var(--soft);font-size:13px}
+nav button.on{color:var(--accent);font-weight:700}
+nav b{display:block;font-size:20px}
+#hello{position:fixed;inset:0;background:var(--bg);z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
+#hello .mini{width:min(70vw,260px);background:#0e1117;border-radius:28px;padding:10px}
+.hide{display:none!important}
+select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 12px;max-width:240px}
+.bub{max-width:85%;padding:9px 13px;border-radius:16px;font-size:15px;white-space:pre-wrap;word-wrap:break-word}
+.bub.me{align-self:flex-end;background:var(--accent);color:var(--on)}
+.bub.cat{align-self:flex-start;background:var(--card);border:1px solid var(--line)}
+/* cara */
+.eyes,.eye,.ear,.mo{transform-box:fill-box;transform-origin:center}
+.eyes{transition:transform .35s ease}
+.blinker{animation:blink 4.2s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+.ear{transition:transform .3s;transform-origin:50% 100%}
+.arcs,.mo,.dots,.zz,.blush{display:none}
+.glow{fill:#8ff0e6;filter:drop-shadow(0 0 7px #8ff0e6)}
+.stroke{stroke:#8ff0e6;stroke-width:9;stroke-linecap:round;fill:none;filter:drop-shadow(0 0 6px #8ff0e6)}
+.listen .eye{transform:scaleY(1.2)}
+.listen .earL{transform:rotate(-12deg)}.listen .earR{transform:rotate(12deg)}
+.listen .blinker{animation:none}
+.think .eyes{transform:translate(14px,-10px)}
+.think .eye{transform:scaleY(.75)}
+.think .dots{display:block}.think .dots circle{animation:dt 1s infinite}
+.think .dots circle:nth-child(2){animation-delay:.2s}.think .dots circle:nth-child(3){animation-delay:.4s}
+@keyframes dt{0%,100%{opacity:.2}50%{opacity:1}}
+.talk .mo{display:block;animation:chat .26s infinite alternate}
+.talk .mc{display:none}
+@keyframes chat{from{transform:scaleY(.3)}to{transform:scaleY(1.1)}}
+.happy .eyes{display:none}.happy .arcs,.happy .blush{display:block}
+.happy .mc{display:none}.happy .hm{display:block}
+.hm{display:none}
+.sleep .eye{transform:scaleY(.14)}.sleep .blinker{animation:none}.sleep .zz{display:block}
+.sleep .earL{transform:rotate(-14deg)}.sleep .earR{transform:rotate(14deg)}
+.zz text{animation:zz 2.2s infinite;fill:#8ff0e6;font:bold 18px system-ui}
+@keyframes zz{0%{opacity:0;transform:translateY(8px)}50%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+.lid,.winkArc,.loveEyes,.tear,.bl{display:none}
+.lid{fill:#0e1117}
+.angry .lidA,.sad .lidS{display:block}
+.angry .glow{fill:#ff9a8f;filter:drop-shadow(0 0 7px #ff6b6b)}
+.sad .glow{fill:#8fb8ff;filter:drop-shadow(0 0 7px #8fb8ff)}
+.angry .eyes{animation:shake .22s infinite alternate}
+@keyframes shake{to{transform:translateX(4px)}}
+.sad .tear{display:block;animation:tr 1.6s infinite}
+@keyframes tr{0%{transform:translateY(0);opacity:1}100%{transform:translateY(28px);opacity:0}}
+.surp .eye{transform:scale(1.2)}.surp .blinker{animation:none}
+.surp .earL{transform:rotate(-10deg)}.surp .earR{transform:rotate(10deg)}
+.surp .mc{display:none}.surp .mo{display:block;animation:none;transform:scale(.6)}
+.wink .eyeR{display:none}.wink .winkArc{display:block}.wink .mc{display:none}.wink .hm{display:block}
+.love .eyes{display:none}.love .loveEyes,.love .blush,.love .hm{display:block}.love .mc{display:none}
+.pulse{animation:pl .7s infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes pl{to{transform:scale(1.14)}}
+.ball .bl{display:block}.ball .mc{display:none}.ball .hm{display:block}
+.ball .eyes{animation:trk 2.6s infinite alternate ease-in-out}
+@keyframes trk{from{transform:translate(-14px,10px)}to{transform:translate(14px,10px)}}
+.blx{animation:bx 2.6s infinite alternate linear}
+.bly{animation:by .65s infinite alternate ease-in-out}
+@keyframes bx{from{transform:translate(48px,176px)}to{transform:translate(252px,176px)}}
+@keyframes by{from{transform:translateY(0)}to{transform:translateY(-52px)}}
+svg.talk .hm{display:none}
+</style>
+</head>
+<body>
+<div id="hello">
+  <div class="mini"><svg viewBox="0 0 300 200"><polygon class="glow" points="40,70 52,10 100,48"/><polygon class="glow" points="260,70 248,10 200,48"/><rect class="glow" x="82" y="80" width="46" height="66" rx="23"/><rect class="glow" x="172" y="80" width="46" height="66" rx="23"/></svg></div>
+  <h2 style="margin:0">¡Miau! Soy Chimuelo</h2>
+  <p style="margin:0;color:var(--soft)">Te oriento, en palabras sencillas, sobre conflictos de arriendo de vivienda urbana en Colombia (Ley 820 de 2003).<br><small>Orientación general: no soy abogado ni reemplazo a uno.</small></p>
+  <button class="btn" id="go" style="padding:12px 28px">Empezar 🐾</button>
+</div>
+
+<div id="top">
+  <div id="screen" title="Acarícialo">
+    <svg id="cat" viewBox="0 0 300 200" aria-label="Chimuelo">
+      <polygon class="glow ear earL" points="40,72 50,8 102,50"/>
+      <polygon class="glow ear earR" points="260,72 250,8 198,50"/>
+      <g class="eyes" id="eyes"><g class="blinker">
+        <rect class="glow eye" x="80" y="78" width="48" height="70" rx="24"/>
+        <rect class="glow eye eyeR" x="172" y="78" width="48" height="70" rx="24"/>
+      </g></g>
+      <g class="arcs"><path class="stroke" d="M80 128q24-44 48 0"/><path class="stroke" d="M172 128q24-44 48 0"/></g>
+      <g class="blush"><ellipse cx="62" cy="150" rx="16" ry="8" fill="#ff8fa3" opacity=".55"/><ellipse cx="238" cy="150" rx="16" ry="8" fill="#ff8fa3" opacity=".55"/></g>
+      <path class="stroke mc" style="stroke-width:5" d="M138 168q6 8 12 0q6 8 12 0"/>
+      <path class="stroke hm" style="stroke-width:5" d="M134 164q16 20 32 0"/>
+      <g class="mo"><ellipse cx="150" cy="172" rx="13" ry="11" fill="#8ff0e6"/></g>
+      <g class="dots"><circle class="glow" cx="236" cy="40" r="5"/><circle class="glow" cx="254" cy="30" r="6"/><circle class="glow" cx="274" cy="18" r="7"/></g>
+      <g class="zz"><text x="228" y="46">z</text><text x="246" y="30">Z</text></g>
+      <path class="stroke winkArc" d="M172 118q24-30 48 0"/>
+      <polygon class="lid lidA" points="78,72 132,72 132,112"/><polygon class="lid lidA" points="222,72 168,72 168,112"/>
+      <polygon class="lid lidS" points="78,72 132,72 78,112"/><polygon class="lid lidS" points="222,72 168,72 222,112"/>
+      <circle class="tear glow" cx="86" cy="152" r="5"/>
+      <g class="loveEyes"><g class="pulse"><path transform="translate(104,112) scale(1.3)" d="M0 14C-30-6-16-30 0-14C16-30 30-6 0 14Z" fill="#ff8fa3" style="filter:drop-shadow(0 0 6px #ff8fa3)"/><path transform="translate(196,112) scale(1.3)" d="M0 14C-30-6-16-30 0-14C16-30 30-6 0 14Z" fill="#ff8fa3" style="filter:drop-shadow(0 0 6px #ff8fa3)"/></g></g>
+      <g class="bl"><g class="blx"><g class="bly"><circle r="13" fill="#ffb86b" style="filter:drop-shadow(0 0 5px #ffb86b)"/><path d="M-12-3q12 8 24 0M-3-12q8 12 0 24" stroke="#0e1117" stroke-width="2.5" fill="none"/></g></g></g>
+    </svg>
+  </div>
+  <div id="status">Toca para saludar</div>
+</div>
+
+<div id="panes">
+  <section class="pane on" id="p-talk">
+    <button id="mic" aria-label="Hablar">🎤</button>
+    <div id="cap"></div>
+    <button class="btn hide" id="hear">🔊 Escuchar a Chimuelo</button>
+    <button class="link hide" id="tog">¿Prefieres escribirle?</button>
+    <form class="row" id="tf"><input type="text" id="t" placeholder="Describe tu problema de arriendo…" autocomplete="off"><button class="btn" type="submit">Enviar</button></form>
+    <div class="row" style="align-items:center;justify-content:center"><span class="empty">Voz:</span><select id="vz"></select></div>
+    <div class="row" style="align-items:center;justify-content:center"><span class="empty">Grave</span><input type="range" id="pt" min="0.9" max="1.8" step="0.05" style="flex:none;width:130px"><span class="empty">Agudo</span></div>
+    <div id="chips"></div>
+    <div id="aviso">Orientación jurídica general. No es asesoría individual, no represento a las partes ni presento demandas. Para tu caso concreto consulta a un abogado, consultorio jurídico o centro de conciliación.</div>
+  </section>
+  <section class="pane" id="p-tasks">
+    <form class="row" id="af"><input type="text" id="nt" placeholder="Nueva tarea…" autocomplete="off"><button class="btn" type="submit">+</button></form>
+    <div class="list" id="tl"></div>
+  </section>
+  <section class="pane" id="p-chat">
+    <div class="list" id="ch"></div>
+    <button class="link" id="cl">Borrar conversación</button>
+  </section>
+  <section class="pane hide" id="p-habits">
+    <h3>💧 Agua de hoy</h3>
+    <div class="glass" id="gl"></div>
+    <div id="wt" class="empty"></div>
+    <div class="row" style="justify-content:center"><button class="btn" id="wp">+1 vaso</button><button class="btn" id="wm" style="background:var(--card);color:var(--soft);border:1px solid var(--line)">−1</button></div>
+  </section>
+</div>
+
+<nav>
+  <button class="on" data-p="talk"><b>🎤</b>Hablar</button>
+  
+  <button data-p="chat"><b>💬</b>Historial</button>
+</nav>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+var userName="",hist=[],busy=false,sample=null,rec=null,listening=false,speaking=false,hold=0,napT=0;
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,synth=window.speechSynthesis;
+var today=new Date().toISOString().slice(0,10),S={tasks:[],water:0,day:today};
+try{userName=localStorage.getItem("chim_name")||"";var j=JSON.parse(localStorage.getItem("chim_data")||"null");if(j)S=j;var h=JSON.parse(localStorage.getItem("chimj_hist")||"[]");if(Array.isArray(h))hist=h;if(hist.length&&hist[hist.length-1].role==="user")hist.pop()}catch(e){}
+if(S.day!==today){S.day=today;S.water=0}
+
+function save(){try{localStorage.setItem("chim_data",JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+
+/* cara */
+function face(s,t){$("cat").setAttribute("class",s);if(t!==undefined)$("status").textContent=t}
+function idle(){face("","Cuéntame tu problema de arriendo");nap()}
+function joy(ms){clearTimeout(hold);face("happy");hold=setTimeout(function(){if(!busy&&!speaking&&!listening)idle()},ms||1600)}
+function nap(){clearTimeout(napT);napT=setTimeout(function(){if(!busy&&!speaking&&!listening)face("sleep","Chimuelo se durmió… tócalo")},45000)}
+setInterval(function(){var c=$("cat").getAttribute("class")||"";if(c==="")$("eyes").style.transform="translate("+((Math.random()*30-15)|0)+"px,"+((Math.random()*10-5)|0)+"px)";else $("eyes").style.transform=""},2600);
+
+
+$("screen").onclick=function(){if(busy||speaking||listening)return;var m=rndMood();$("cap").textContent=m==="ball"?"¡Jugamos!":"prrr… prrr…"};
+/* datos */
+function render(){
+  $("tl").innerHTML=S.tasks.length?S.tasks.map(function(t,i){return '<div class="item'+(t.d?' done':'')+'"><input type="checkbox" data-c="'+i+'"'+(t.d?' checked':'')+'><span>'+esc(t.t)+'</span><button data-x="'+i+'">✕</button></div>'}).join(""):'<div class="empty" style="text-align:center">Sin tareas. ¡Chimuelo está tranquilo! 😸</div>';
+  var g="";for(var i=0;i<8;i++)g+=i<S.water?"💧":"⚪";$("gl").textContent=g;
+  $("wt").textContent=S.water+" de 8 vasos"+(S.water>=8?" · ¡meta cumplida! 🎉":"");
+}
+function addTask(t){t=String(t||"").trim();if(!t)return;S.tasks.push({t:t,d:false});save();render()}
+function addWater(n){S.water=Math.max(0,Math.min(12,S.water+n));save();render()}
+$("af").addEventListener("submit",function(e){e.preventDefault();addTask($("nt").value);$("nt").value=""});
+$("tl").addEventListener("click",function(e){var c=e.target.getAttribute("data-c"),x=e.target.getAttribute("data-x");
+  if(c!==null){S.tasks[+c].d=e.target.checked;save();render();if(e.target.checked){joy(1800);$("cap").textContent="¡Bien hecho!"}}
+  if(x!==null){S.tasks.splice(+x,1);save();render()}});
+$("wp").onclick=function(){addWater(1);joy(1500)};$("wm").onclick=function(){addWater(-1)};
+document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){
+  document.querySelectorAll("nav button").forEach(function(x){x.classList.toggle("on",x===b)});
+  document.querySelectorAll(".pane").forEach(function(p){p.classList.toggle("on",p.id==="p-"+b.getAttribute("data-p"))})}});
+render();
+function saveH(){hist=hist.slice(-60);try{localStorage.setItem("chimj_hist",JSON.stringify(hist))}catch(e){}}
+function renderChat(){var el=$("ch");el.innerHTML=hist.length?hist.map(function(m){return '<div class="bub '+(m.role==="user"?"me":"cat")+'">'+esc(m.content)+'</div>'}).join(""):'<div class="empty" style="text-align:center">Aún no hay conversación.</div>'}
+var clArm=false;$("cl").onclick=function(){if(!clArm){clArm=true;this.textContent="¿Seguro? Toca otra vez";var b=this;setTimeout(function(){clArm=false;b.textContent="Borrar conversación"},3000)}else{hist=[];saveH();renderChat();clArm=false;this.textContent="Borrar conversación"}};
+renderChat();
+var vzSel="";try{vzSel=localStorage.getItem("chim_voice")||""}catch(e){}
+function esV(){return synth?synth.getVoices().filter(function(v){return /^es/i.test(v.lang)}):[]}
+function pickVoice(){var vs=esV();if(!vs.length)return null;var s=vs.find(function(v){return v.name===vzSel});if(s)return s;return vs.find(function(v){return /Paulina|M[oó]nica|Dalia|Sabina|Helena|Marisol|Natural|Premium|Enhanced|Google espa/i.test(v.name)})||vs.find(function(v){return /MX|US|419/i.test(v.lang)})||vs[0]}
+function fillV(){var vs=esV(),el=$("vz");el.innerHTML=vs.length?vs.map(function(v){return '<option value="'+esc(v.name)+'">'+esc(v.name)+'</option>'}).join(""):'<option>Voz del teléfono</option>';var p=pickVoice();if(p)el.value=p.name}
+if(synth){synth.onvoiceschanged=fillV;fillV()}
+var PT=1.35;try{PT=parseFloat(localStorage.getItem("chim_pitch"))||1.35}catch(e){}
+$("pt").value=PT;$("pt").onchange=function(){PT=parseFloat(this.value);try{localStorage.setItem("chim_pitch",PT)}catch(e){}speak("¡Hola! ¿Así de chiquito?")};
+function unlock(){if(!synth)return;try{var u=new SpeechSynthesisUtterance(".");u.volume=0;u.rate=2;synth.speak(u)}catch(e){}}
+var pendingText="",pendingMood="";
+function hearBtn(s){$("hear").classList.toggle("hide",!s)}
+$("hear").onclick=function(){hearBtn(false);speak(pendingText,pendingMood)};
+var MOODS={"feliz":"happy","triste":"sad","sorprendido":"surp","enamorado":"love","enojado":"angry","jugando":"ball","guiño":"wink"};
+var MLIST=["wink","love","surp","ball","happy"];
+function mood(m,ms){clearTimeout(hold);face(m);hold=setTimeout(function(){if(!busy&&!speaking&&!listening)idle()},ms||2600)}
+function rndMood(){var m=MLIST[Math.random()*MLIST.length|0];mood(m,m==="ball"?4500:2600);return m}
+setInterval(function(){if($("cat").getAttribute("class")===""&&!busy&&!speaking&&!listening&&Math.random()<.6)rndMood()},7000);
+$("vz").onchange=function(){vzSel=this.value;try{localStorage.setItem("chim_voice",vzSel)}catch(e){}speak("Hola, ¿así te gusta mi voz?")};
+/* inicio */
+function start(){
+    $("hello").classList.add("hide");
+  if(!SR){$("mic").classList.add("hide");$("tf").classList.remove("hide");$("tog").classList.add("hide")}
+  var p=S.tasks.filter(function(t){return!t.d}).length;
+  joy(2400);speak("¡Miau! Soy Chimuelo, tu chatbot para resolver dudas sobre arriendos de vivienda en Colombia. "+(hist.length?"Qué bueno verte otra vez. ":"")+"Primero cuéntame: ¿eres arrendador, arrendatario u otra persona? Y dime con tus palabras cuál es el problema, o toca uno de los temas de abajo.");
+}
+$("go").onclick=start;
+$("tog").onclick=function(){$("tf").classList.toggle("hide")};
+(async function(){try{sample=await claude.use("sample")}catch(e){sample=null}})();
+
+/* voz */
+function speak(text,md){
+  $("cap").textContent=text;
+  if(!synth){joy(2000);return}
+  pendingText=text;pendingMood=md||"";
+  synth.cancel();
+  var u=new SpeechSynthesisUtterance(text.replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}*_#]/gu,""));
+  u.lang="es-MX";u.pitch=PT;u.rate=1.0;
+  var pv=pickVoice();if(pv){u.voice=pv;u.lang=pv.lang}
+  u.onstart=function(){speaking=true;clearTimeout(hold);clearTimeout(napT);face("talk"+(md?" "+md:""),"Chimuelo está hablando…")};
+  u.onend=u.onerror=function(){if(window._cu!==u)return;speaking=false;if(md)mood(md,2200);else joy(1500)};
+  window._cu=u;var started=false,os=u.onstart;u.onstart=function(){started=true;hearBtn(false);os()};
+  setTimeout(function(){if(!started)hearBtn(true)},1500);
+  synth.speak(u);
+}
+var DISC="\n\nEs orientación general, no asesoría legal individual. Para tu caso consulta a un abogado o centro de conciliación.";
+var KB=[
+{id:"deposito",l:"Depósito",r:/deposito|garantia|caucion|me devuelv|quedarse con el dinero|retien(e|en) (el )?(dinero|plata)/,m:"surp",t:"La Ley 820 de 2003 (art. 16) prohíbe exigir depósitos en dinero u otras cauciones reales para garantizar el contrato. Sí se permiten garantías personales, como un codeudor o fiador.\nSi entregaste dinero como depósito, puedes reclamar su devolución por escrito. Lo que el arrendador pueda descontar (por ejemplo daños probados o servicios adeudados) depende de cada caso y de las pruebas.\nGuarda el contrato, recibos y comprobantes de pago. Si no devuelve el dinero, puedes intentar una conciliación (Ley 2220 de 2022) y, si no hay acuerdo, acudir a un juez.\n¿Qué decía el recibo o el contrato sobre ese dinero?"},
+{id:"restitucion",l:"Restitución / desalojo",r:/restitu|desaloj|sacar|echar|desocup|recuperar (el )?(inmueble|casa|apartamento|apto)|cambi\w+ (las )?(chapa|cerradura|guarda)|cortar (el )?(agua|luz|servicio)/,m:"",t:"El propietario no puede sacar al arrendatario por su cuenta (cambiar chapas, sacar sus cosas o cortar servicios). Debe seguir el camino legal:\n1) Reclamar el pago o pedir la entrega voluntaria, de preferencia por escrito.\n2) Intentar un acuerdo o conciliación (Ley 2220 de 2022).\n3) Si no hay solución, presentar ante un juez la demanda de restitución del inmueble arrendado (Código General del Proceso, art. 384). Si es por mora, el arrendatario que se defienda normalmente debe consignar los cánones adeudados para ser escuchado.\nLa falta de pago del canon es una causal de terminación por parte del arrendador (Ley 820, art. 22). Un abogado puede ayudarte a preparar la demanda.\n¿Hay contrato escrito y cuántos meses se deben?"},
+{id:"mora",l:"No pago del arriendo",r:/mora|no paga|dej\w+ de pagar|sin pagar|atras|debe (el )?(arriendo|canon)|canon adeudado|no he pagado/,m:"sad",t:"Si el arrendatario no paga el canon en el plazo pactado, incumple el contrato: debe los cánones y puede pagar intereses o la cláusula penal si se pactó. Para el arrendador, la falta de pago es causal de terminación (Ley 820, art. 22).\nEl arrendador puede cobrar lo adeudado y pedir la restitución del inmueble por la vía judicial (CGP, art. 384), pero no debe actuar por su cuenta. Antes conviene un requerimiento escrito y una conciliación (Ley 2220 de 2022).\nSi eres arrendatario y no puedes pagar, lo mejor es proponer un acuerdo escrito de pago y guardar comprobantes.\n¿Eres arrendador o arrendatario, y cuántos meses se deben?"},
+{id:"danos",l:"Daños en la vivienda",r:/dano|desgaste|deterioro|pintura|estado de entrega|inventario|cobra\w* (el )?arreglo/,m:"",t:"Hay que distinguir dos cosas: el deterioro normal por el uso legítimo de la vivienda (por ejemplo, desgaste de la pintura con el paso del tiempo), que no se le puede cobrar al arrendatario, y los daños por mal uso o descuido, que sí pueden generar su responsabilidad.\nLo más importante son las pruebas: inventario, fotos o acta del estado en que se recibió y en que se devolvió, y cotizaciones de las reparaciones. El arrendador debe poder demostrar el daño y su valor.\nSi hay desacuerdo, pueden buscar una conciliación (Ley 2220 de 2022) antes de ir a un juez.\n¿Tienes fotos o inventario de la entrega?"},
+{id:"reparaciones",l:"Reparaciones del arrendador",r:/reparaci|arregl|gotera|humedad|filtraci|mantenimiento|no hace|no atiende/,m:"",t:"El arrendador debe entregar la vivienda en buen estado y hacer las reparaciones necesarias que no sean locativas (por ejemplo, daños estructurales o de instalaciones). Las locativas, por desgaste menor, suelen corresponder al arrendatario.\nQué puedes hacer: 1) pedirlas por escrito, con fotos y un plazo razonable; 2) si no responde, la Ley 820 permite hacerlas tú y descontar su costo del canon siguiendo el procedimiento del art. 27; 3) el incumplimiento del arrendador puede ser causa para terminar el contrato (art. 24); 4) intentar conciliación o acudir a un juez.\nGuarda todas las comunicaciones. ¿Ya se lo pediste por escrito?"},
+{id:"terminacion",l:"Terminar el contrato",r:/termin|anticipad|antes de (la )?fecha|antes de (que )?(finaliz|venc)|irme|me voy|abandon|romper|rescind|pedir (la )?(casa|vivienda|apartamento)|vender/,m:"",t:"Si eres arrendatario y quieres terminar antes de la fecha:\n- Lo más fácil es un acuerdo escrito con el arrendador.\n- Si el arrendador incumple (por ejemplo, perturbación o falta de reparaciones), puedes terminar por las causales del art. 24 de la Ley 820.\n- Sin causal, puedes terminar dando preaviso por escrito y pagando la indemnización del art. 25 (en general, preaviso de tres meses e indemnización de mes y medio de canon).\nSi eres arrendador, solo puedes terminar unilateralmente por las causales del art. 22 o con preaviso escrito e indemnización consignada (art. 23); no por una simple decisión verbal.\nRevisa también las cláusulas de tu contrato. ¿Eres arrendador o arrendatario, y qué dice el contrato?",ta:"Como arrendador solo puedes terminar el contrato unilateralmente por las causales del art. 22 de la Ley 820 (por ejemplo, falta de pago o subarriendo no autorizado) o, vencido el plazo, con preaviso escrito e indemnización consignada (art. 23). No sirve una simple orden verbal.\nSi el arrendatario no entrega, la vía es el proceso de restitución ante un juez (CGP, art. 384), nunca el desalojo de hecho. Antes puedes intentar conciliación (Ley 2220 de 2022).\n¿Cuál es la causal y qué dice el contrato?"},
+{id:"conciliacion",l:"Conciliación",r:/concilia|mediaci|acuerdo|sin (ir a )?(juicio|demanda|juez|proceso)|diferencia|arreglar entre|ponernos de acuerdo/,m:"happy",t:"La conciliación es una forma pacífica de resolver el conflicto con ayuda de un tercero neutral, sin tener que ir a juicio. Está regulada en la Ley 2220 de 2022 (Estatuto de Conciliación).\nSe hace en centros de conciliación, consultorios jurídicos, notarías u otras entidades autorizadas. Si se llega a un acuerdo, queda en un acta que obliga a las partes y que se puede hacer valer si alguien incumple.\nLleva el contrato, recibos, fotos y cuentas claras. En algunos procesos judiciales es requisito intentarla antes; un abogado o el centro te dirá si aplica a tu caso.\n¿Cuál es la diferencia económica concreta?"},
+{id:"canon",l:"Aumento del canon",r:/aument|increment|subi\w+ (el )?(arriendo|canon)|reajust|ipc|cuanto (puedo|pueden) cobrar/,m:"",t:"La Ley 820 de 2003 limita el canon: el valor mensual no puede superar el 1% del valor comercial del inmueble (art. 18), y los reajustes anuales tienen tope ligado al IPC. Cualquier aumento mayor al permitido o sin base en el contrato no es exigible.\nRevisa la fecha del último reajuste y lo que dice tu contrato. Si hay desacuerdo, pide el cálculo por escrito y busca conciliación.\n¿Cuánto te quieren subir y cuándo fue el último ajuste?"}
+];
+var HELLO=/^\s*(hola|buenas|buenos dias|buen dia|buenas tardes|buenas noches|hey|ayuda|ayudame|necesito ayuda)\b/;
+function norm(x){return String(x).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function roleOf(n){if(/(soy|como) (el |la |un |una )?(arrendador|propietari|dueno|duena|casero|locador)/.test(n))return"arrendador";if(/(soy|como) (el |la |un |una )?(arrendatari|inquilin)/.test(n))return"arrendatario";return""}
+function findKB(n){for(var i=0;i<KB.length;i++)if(KB[i].r.test(n))return KB[i];return null}
+function local(v){
+  var n=norm(v),r=roleOf(n);if(r)S.role=r;save();
+  var k=findKB(n);
+  if(k){var t=(S.role==="arrendador"&&k.ta)?k.ta:k.t;if(S.role)t=t.replace(/¿Eres arrendador o arrendatario, y ([^?]*)\?/,function(_,x){return"¿Y "+x+"?"});return{t:t+DISC,m:k.m}}
+  if(r&&!k)return{t:"Gracias, tomo nota de que eres "+S.role+". Ahora cuéntame con tus palabras cuál es el problema: por ejemplo falta de pago, devolución del depósito, daños, reparaciones o terminación del contrato.",m:"happy"};
+  if(HELLO.test(n))return{t:"¡Miau! Cuéntame: ¿eres arrendador o arrendatario? Y cuál es el problema: no pago, depósito, daños, reparaciones, terminar el contrato o un acuerdo entre las partes.",m:"happy"};
+  return{t:"Miau, ese tema no lo tengo en mi base de conocimientos y prefiero no inventar. Puedo orientarte sobre: no pago del arriendo, restitución del inmueble, depósitos, terminación del contrato, daños, reparaciones, aumento del canon y conciliación. Si tu caso es otro, consulta a un abogado, un consultorio jurídico o un centro de conciliación.",m:"sad"};
+}
+function sys(k){
+  var pend=S.role?("El usuario es "+S.role+". "):"";
+  return "Eres Chimuelo, un gatito chatbot orientador jurídico (en voz tierna y sencilla) para conflictos de arrendamiento de vivienda urbana en Colombia. "+pend+"Fuentes: Ley 820 de 2003, Código General del Proceso (art. 384 y 385), Ley 2220 de 2022 (conciliación) y Sentencia C-670 de 2004. REGLAS: no inventes normas, artículos ni sentencias; si no estás seguro de un artículo no lo cites; si el tema está fuera de tu base di que no lo sabes y recomienda abogado o conciliador. Da orientación general, no asesoría individual: no digas que representas a nadie, presentas demandas o sustituyes a un abogado. Nunca recomiendes desalojos de hecho ni cobrar depósitos. Sigue el protocolo: si no sabes si es arrendador o arrendatario pregúntalo; haz una sola pregunta de hechos a la vez (contrato escrito o verbal, tiempo, pagos, pruebas, intentos de acuerdo) sin pedir datos personales innecesarios; luego explica derechos, obligaciones y alternativas, menciona la conciliación cuando aplique y recuerda cuándo conviene un abogado. Empieza SIEMPRE con una etiqueta de emoción entre corchetes, una de: [feliz] [triste] [sorprendido] [enamorado] [enojado] [jugando] [guiño]. Responde en español claro, máximo 5 frases, sin emojis, listas ni asteriscos."+(k?" Base de conocimiento relevante (úsala como fuente principal): "+k.t:"")+" Termina recordando brevemente que es orientación general.";
+}
+var tools=[];
+$("chips").innerHTML=KB.map(function(k){return '<button class="chip" data-k="'+k.id+'">'+k.l+'</button>'}).join("");
+$("chips").addEventListener("click",function(e){var id=e.target.getAttribute("data-k");if(!id)return;var q={deposito:"¿El arrendador puede quedarse con el depósito?",restitucion:"¿El propietario puede sacarme de la vivienda?",mora:"¿Qué pasa si el arrendatario deja de pagar?",danos:"¿Debo pagar todos los daños de la vivienda?",reparaciones:"El propietario no hace las reparaciones necesarias",terminacion:"¿Cómo termino el contrato antes de la fecha?",conciliacion:"Queremos llegar a un acuerdo sin juicio",canon:"¿Cuánto pueden aumentar el arriendo?"}[id];unlock();ask(q)});
+async function ask(v){
+  if(busy)return;busy=true;$("mic").disabled=true;clearTimeout(napT);
+  hist.push({role:"user",content:v});saveH();renderChat();$("cap").textContent="Tú: "+v;face("think","Chimuelo está pensando…");
+  var lk=local(v),kb=findKB(norm(v));
+  var msgs=hist.slice(-20).map(function(m,i){return i===0?{role:"user",content:sys(kb)+"\n\nMensaje del usuario: "+m.content}:m});
+  var tx="",md="";
+  try{
+    if(!sample)sample=await claude.use("sample");
+    if(!sample)throw{};
+    var r=await sample(msgs,{cache:false,modelTier:"quick"});
+    tx=r.text;var mm=tx.match(/^\s*\[([^\]]+)\]\s*/);if(mm){md=MOODS[mm[1].toLowerCase()]||"";tx=tx.slice(mm[0].length)}
+    if(!tx.trim())throw{};
+  }catch(err){tx=lk.t;md=lk.m||""}
+  hist.push({role:"assistant",content:tx});saveH();renderChat();busy=false;speak(tx,md);
+$("mic").disabled=false;
+}
+$("mic").onclick=function(){
+  if(listening){rec&&rec.stop();return}
+  if(synth)synth.cancel();
+  unlock();rec=new SR();rec.lang="es-MX";rec.interimResults=false;
+  var got="",failed=false;
+  rec.onstart=function(){listening=true;clearTimeout(hold);clearTimeout(napT);$("mic").classList.add("rec");$("mic").textContent="⏹";face("listen","Te escucho…")};
+  rec.onresult=function(e){got=e.results[0][0].transcript};
+  rec.onerror=function(e){failed=true;if(e.error==="not-allowed"||e.error==="service-not-allowed"){$("tf").classList.remove("hide");$("cap").textContent="Miau, no tengo permiso para oírte. Escríbeme aquí abajo o abre esta página directo en tu navegador."}};
+  rec.onend=function(){listening=false;$("mic").classList.remove("rec");$("mic").textContent="🎤";
+    if(got)ask(got);else{idle();if(!failed)$("status").textContent="No te escuché, intenta otra vez"}};
+  try{rec.start()}catch(e){}
+};
+$("tf").addEventListener("submit",function(e){e.preventDefault();var v=$("t").value.trim();if(v){unlock();$("t").value="";ask(v)}});
+</script>
+</body>
+</html>
